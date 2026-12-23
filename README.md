@@ -1,21 +1,25 @@
-# Day 2: Set Up and Make Your First LLM Call
+# Day 3: Open and Closed Models
 
-In this task I set up a Python virtual environment, stored my API key
-safely in a .env file, and called an LLM using LangChain.
+Part of #14DaysOfAIAgents (Indian Data Club x Codebasics).
 
-## Concepts
-- **Virtual environment:** keeps this project's packages separate.
-- **.env:** holds the API key so it stays out of GitHub.
-- **LangChain:** a framework that gives a common way to work with different LLMs.
-- **Messages:** System sets the behaviour, Human is the question,
-  AI is the model's reply.
-- **Model name:** selects which LLM answers.
-- **Temperature:** controls randomness. Lower is more consistent.
-- **Max tokens:** limits the length of the response.
+## Open vs closed
+| | Open-weight | Closed |
+|---|---|---|
+| Examples | gpt-oss, Llama, Qwen | GPT-5 family, Claude, Gemini |
+| Download the weights | Yes | No |
+| Run locally or offline | Yes, if your hardware can | No |
+| Fine-tune | Yes, subject to the licence | Only if the provider offers it |
+| Setup | You host it, or use a host like Groq | Provider API or app |
 
-## Challenge
-I asked "What is an AI agent?" with three system messages
-(Teacher, Engineer, Storyteller) at temperature 0 and 1.
+Open-weight does not always mean fully open source: training data and code are often not released.
 
+## Ollama vs Groq
+Ollama runs models on your machine: private, offline, no per-token fee, speed depends on your hardware.
+Groq runs open-weight models in the cloud: fast, needs an API key and internet, has rate limits.
 
-![Day 2 Output](day2_llm_call.png)
+## Run
+1. Install Ollama from ollama.com, then ` pull llama3.2:3b`
+2. `pip install -r requirements.txt`
+3. Create `.env` containing `GROQ_API_KEY=your_key`
+4. `python compare.py`, score each answer, and read `results.md`
+
