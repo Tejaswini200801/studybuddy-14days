@@ -1,0 +1,12 @@
+Notes on prompts and chains
+ 
+A prompt is the instruction you send to a language model. A clear prompt states the task, the audience and the output format.
+ 
+A prompt template is a reusable prompt with blanks, such as {topic}, that are filled in when the program runs.
+ 
+A chain connects steps so that the output of one becomes the input of the next. In LangChain, the | symbol joins a prompt, a model and an output parser.
+ 
+Structured output asks the model to reply in a fixed shape, such as a list of flashcards, so code can use it reliably.
+ 
+Chat memory means sending earlier messages back with each new question, because the model does not remember past calls on its own.
+ 
