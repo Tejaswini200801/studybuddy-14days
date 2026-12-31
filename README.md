@@ -1,44 +1,26 @@
-# Day 10: Vector Stores and Retrievers
+## Day 11: RAG Chatbot with Sources
+A chatbot that answers questions from my notes and shows the file and page it used. If it finds no valid citation, it says "I don't know".
 
-Part of the **#14DaysOfAIAgents** challenge (Indian Data Club / Codebasics).
+### How it works
+1. **Retrieve:** find the 4 closest chunks in the Chroma index
+2. **Augment:** add them, numbered, to the prompt
+3. **Generate:** answer only from those chunks, with citations
 
-## What this does
+### Tech stack
+Python, LangChain, Groq (`openai/gpt-oss-20b`), Chroma, HuggingFace `all-MiniLM-L6-v2`
 
-- Reads PDFs from `data/` and splits them into chunks (size 800, overlap 120)
-- Embeds the chunks with `all-MiniLM-L6-v2`
-- Stores them in Chroma with a `persist_directory`, so they are embedded only once
-- Asks five questions and prints the source and page of each result
-- Compares `k=2` with `k=6`, and similarity search with MMR
-
-## How to run
-
+### Setup
 ```bash
-pip install pypdf langchain-core langchain-text-splitters langchain-chroma langchain-huggingface sentence-transformers
+pip install langchain-groq langchain-chroma langchain-huggingface langchain-text-splitters sentence-transformers pypdf python-dotenv
 ```
 
-Add a text-based PDF to a `data/` folder, then run:
+1. Create a `.env` file containing `GROQ_API_KEY=your_key`
+2. Put your notes PDF in a `data` folder
+3. Run `python rag.py`
 
-```bash
-python retrievers.py
-```
+### Test
+The script asks five SQL questions and two unrelated ones (cricket, biryani), then lets you ask your own. The unrelated ones should get "I don't know".
 
-To rebuild the index after changing the PDF or chunk settings, delete `chroma_db/`.
-
-## Results
-
-Tested on an SQL interview notes PDF by Vinay Kumar Panika (105 chunks). The PDF is not included in this repo.
-
-For "What is the difference between DELETE and TRUNCATE?":
-
-| Setting | Observation |
-|---|---|
-| Similarity, k=2 | Pages 42 and 10, both on topic |
-| Similarity, k=6 | Also found page 47, plus some loosely related chunks |
-| MMR, k=2 | Replaced page 10 with page 38 (ACID properties), which is less relevant |
-| MMR, k=6 | More varied, but missed page 47 |
-
-## What I learned
-
-- Saving the index avoids re-embedding on every run
-- A higher `k` gives more coverage but can add noise
-- MMR adds variety, which does not always mean better results
+### Files
+- `rag.py`: the RAG chain (`rag_chain`)
+- `retrievers.py`: PDF loading, chunking and the vector store (from Day 10)
