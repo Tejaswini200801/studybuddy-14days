@@ -1,26 +1,14 @@
-## Day 11: RAG Chatbot with Sources
-A chatbot that answers questions from my notes and shows the file and page it used. If it finds no valid citation, it says "I don't know".
+# Day 12: Introduction to n8n
 
-### How it works
-1. **Retrieve:** find the 4 closest chunks in the Chroma index
-2. **Augment:** add them, numbered, to the prompt
-3. **Generate:** answer only from those chunks, with citations
+## What I built
+Manual Trigger -> HTTP Request -> Edit Fields -> Basic LLM Chain (Groq).
+It fetches a Wikipedia summary and turns it into 3 StudyBuddy bullet points.
 
-### Tech stack
-Python, LangChain, Groq (`openai/gpt-oss-20b`), Chroma, HuggingFace `all-MiniLM-L6-v2`
+## Concepts
+- **Trigger:** the event that starts a workflow. I used a manual click.
+- **Node:** one step that takes input, does a job and passes output on.
+- **JSON items:** nodes pass a list of records to each other, each holding its data under `json`.
+- **Expressions:** `{{ $json.title }}` pulls a value from the incoming item.
+- **Credentials:** API keys are stored in n8n, not typed into nodes.
 
-### Setup
-```bash
-pip install langchain-groq langchain-chroma langchain-huggingface langchain-text-splitters sentence-transformers pypdf python-dotenv
-```
-
-1. Create a `.env` file containing `GROQ_API_KEY=your_key`
-2. Put your notes PDF in a `data` folder
-3. Run `python rag.py`
-
-### Test
-The script asks five SQL questions and two unrelated ones (cricket, biryani), then lets you ask your own. The unrelated ones should get "I don't know".
-
-### Files
-- `rag.py`: the RAG chain (`rag_chain`)
-- `retrievers.py`: PDF loading, chunking and the vector store (from Day 10)
+![Workflow run](day12.png)
